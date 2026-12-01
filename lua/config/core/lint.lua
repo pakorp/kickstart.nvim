@@ -9,13 +9,13 @@ return {
         markdown = { 'markdownlint' },
         json = { 'jsonlint' },
         yaml = { 'yamllint' },
-        toml = { 'taplo' }, 
+        toml = { 'taplo' },
         sh = { 'shellcheck' },
         bash = { 'shellcheck' },
         python = { 'flake8' },
         go = { 'golangci-lint' },
-        javascript = { 'eslint' },
-        typescript = { 'eslint' },
+        javascript = { 'eslint_d' },
+        typescript = { 'eslint_d' },
         rust = { 'clippy' }, -- NOTE: this would run via cargo clippy
       }
 
