@@ -17,6 +17,8 @@ return {
           'stylua', 'black', 'goimports', 'yamlfmt', 'prettier',
           -- Debug adapters
           'js-debug-adapter', 'codelldb', 'delve',
+          -- Builds nvim-treesitter parsers
+          'tree-sitter-cli',
         },
         auto_update = false,
         run_on_start = true,
