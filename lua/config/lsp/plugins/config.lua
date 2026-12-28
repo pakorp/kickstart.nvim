@@ -1,74 +1,40 @@
--- lua/config/lsp/config.lua
+-- lua/config/lsp/plugins/config.lua
+-- Neovim 0.11 native LSP config + mason-lspconfig v2 (auto-enables installed servers)
 return {
   {
-    'neovim/nvim-lspconfig',
+    'neovim/nvim-lspconfig', -- provides default server configs (lsp/*.lua)
     dependencies = {
-      -- Setup enhancements (moved to mason.lua)
-      'WhoIsSethDaniel/mason-tool-installer.nvim',
+      'mason-org/mason.nvim',
+      'mason-org/mason-lspconfig.nvim',
       'saghen/blink.cmp',
-      'j-hui/fidget.nvim',
+      { 'j-hui/fidget.nvim', opts = {} }, -- LSP progress spinner
     },
     config = function()
-      -- Setup LSP keymaps on attach
       require('config.lsp.on_attach').setup()
 
-      local capabilities = require('blink.cmp').get_lsp_capabilities()
+      -- Applies to every server
+      vim.lsp.config('*', {
+        capabilities = require('blink.cmp').get_lsp_capabilities(),
+      })
 
-      -- Define server-specific configs
-      -- config.lua
-      local servers = {
-        lua_ls = {
-          settings = {
-            Lua = {
-              completion = { callSnippet = 'Replace' },
-              -- diagnostics = { disable = { 'missing-fields' } },
-            },
+      -- Per-server overrides (merged on top of nvim-lspconfig defaults)
+      vim.lsp.config('lua_ls', {
+        settings = {
+          Lua = {
+            completion = { callSnippet = 'Replace' },
           },
         },
-        gopls = {},
-        pyright = {},
-        rust_analyzer = {},
-        bashls = {},
-        jsonls = {},
-        yamlls = {},
-        marksman = {},
-      }
+      })
 
-      -- Setup all LSPs via mason-lspconfig (new v2+ API)
-      local ok, mason_lspconfig = pcall(require, 'mason-lspconfig')
-      if ok then
-        mason_lspconfig.setup {
-          handlers = {
-            function(server_name)
-              local server = servers[server_name] or {}
-              server.capabilities = vim.tbl_deep_extend('force', {}, capabilities, server.capabilities or {})
-              require('lspconfig')[server_name].setup(server)
-            end,
-          },
-        }
-      end
+      -- Enables every Mason-installed server automatically
+      require('mason-lspconfig').setup { automatic_enable = true }
 
-      -- Diagnostic style
       vim.diagnostic.config {
         severity_sort = true,
         float = { border = 'rounded', source = 'if_many' },
         underline = { severity = vim.diagnostic.severity.ERROR },
-        signs = vim.g.have_nerd_font and {
-          text = {
-            [vim.diagnostic.severity.ERROR] = '󰅚 ',
-            [vim.diagnostic.severity.WARN] = '󰀪 ',
-            [vim.diagnostic.severity.INFO] = '󰋽 ',
-            [vim.diagnostic.severity.HINT] = '󰌶 ',
-          },
-        } or {},
-        virtual_text = {
-          source = 'if_many',
-          spacing = 2,
-          format = function(diagnostic)
-            return diagnostic.message
-          end,
-        },
+        virtual_text = { source = 'if_many', spacing = 2 },
       }
     end,
-  }
+  },
 }

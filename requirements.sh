@@ -11,7 +11,7 @@ NC='\033[0m'
 # 1. System dependencies (nvim itself is installed separately to /usr/local/bin)
 echo -e "${GREEN}[1/5] Installing system dependencies...${NC}"
 sudo apt update
-sudo apt install -y ripgrep xclip fd-find git curl build-essential unzip python3-pynvim
+sudo apt install -y ripgrep xclip fd-find git curl build-essential unzip python3-pynvim npm python3-venv
 
 # 2. Node.js provider (optional)
 echo -e "${GREEN}[2/5] Installing Node.js neovim package...${NC}"

@@ -1,6 +1,11 @@
 -- Load base config
 require('config')
 
+-- Pyright exits when Neovim 0.11.0 refuses this request, so answer it.
+-- A Neovim version with its own handler keeps that one.
+local refresh = 'workspace/diagnostic/refresh'
+vim.lsp.handlers[refresh] = vim.lsp.handlers[refresh] or function() return vim.NIL end
+
 -- [[ Install `lazy.nvim` plugin manager ]]
 --    See `:help lazy.nvim.txt` or https://github.com/folke/lazy.nvim for more info
 local lazypath = vim.fn.stdpath 'data' .. '/lazy/lazy.nvim'
@@ -23,8 +28,7 @@ require('lazy').setup({
   { import = 'config.completion' },  -- Autocompletion config
   { import = 'config.ui' },          -- UI (icons, statusline, etc.)
   { import = 'config.lsp.plugins' },         -- LSP core + per-server
-  --{ import = 'config.linter' },      -- Linters
-  { import = 'config.formatters' },  -- Formatters (via conform)
+{ import = 'config.ai' }, -- Claude Code
 }, {
   ui = {
     icons = vim.g.have_nerd_font and {} or {
